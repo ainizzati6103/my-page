@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Playlist — Ain's Page</title>
+
+<!-- Font -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style1.css">     <!-- LETAK SELEPAS --> 
+
+<style>
+:root{
+  --accent:#8aa174;
+  --accent-dark:#66814f;
+  --muted:#bfb8a9;
+  --shadow:0 10px 30px rgba(20,20,20,.12);
+}
+
+body{
+  margin:0;
+  font-family:"Open Sans",sans-serif;
+  background:url('green4.jpg') center/cover no-repeat;
+}
+
+.wrap{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:40px 20px;
+}
+
+.card{
+  width:900px;
+  max-width:100%;
+  background:rgba(255,255,255,.96);
+  border-radius:26px;
+  box-shadow:var(--shadow);
+
+
+  animation: fadeCard 1.6s ease;
+}
+
+@keyframes fadeCard {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+
+  }
+
+.top{
+  height:180px;
+  background:url('header4.jpg') center/cover no-repeat;
+  border-radius:26px 26px 0 0;
+  padding-bottom:36px;
+}
+
+.body{
+  padding:30px 40px 40px;
+}
+
+.title{
+  text-align:center;
+  font-family:"Playfair Display",serif;
+  font-size:36px;
+  color:var(--accent-dark);
+}
+
+.sub{
+  text-align:center;
+  color:var(--muted);
+  margin-bottom:25px;
+  font-weight:600;
+}
+
+/* ---------- NAVIGATION PILLS ---------- */
+    .pills {
+      display:flex;
+      gap:12px;
+      justify-content:center;
+      margin-bottom:25px;
+      flex-wrap:wrap;
+    }
+
+    .pill {
+      padding:10px 22px;
+      border-radius:14px;
+      color:c08457;
+      font-weight:600;
+      font-size:15px;
+      cursor:pointer;
+      transition: transform .18s ease, background .18s;
+    }
+
+    /* Remove underline on menu pills */
+    .pills a {
+        text-decoration: none !important;
+    }
+
+
+    .pill:hover{ transform: translateY(-3px); background: var(--accent); }
+
+/* ===== CAROUSEL ===== */
+.carousel-container{
+  position:relative;
+  display:flex;
+  justify-content:center;
+}
+
+.carousel{
+  width:520px;
+  height:420px;
+  position:relative;
+}
+
+.card-slide{
+  position:absolute;
+  inset:0;
+  background:#fff;
+  border-radius:20px;
+  padding:20px;
+  box-shadow:0 10px 40px rgba(0,0,0,.18);
+  opacity:0;
+  transform:scale(.85) translateX(80px);
+  transition:.5s ease;
+}
+
+.card-slide.active{
+  opacity:1;
+  transform:scale(1) translateX(0);
+  z-index:5;
+}
+.card-slide.left{
+  opacity:.4;
+  transform:scale(.85) translateX(-120px);
+}
+.card-slide.right{
+  opacity:.4;
+  transform:scale(.85) translateX(120px);
+}
+
+.btn{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  width:40px;
+  height:40px;
+  background:#fff;
+  border-radius:50%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:22px;
+  cursor:pointer;
+  box-shadow:0 6px 16px rgba(0,0,0,.2);
+}
+.btn.left{ left:-60px; }
+.btn.right{ right:-60px; }
+
+</style>
+</head>
+
+<body>
+
+<div class="wrap">
+  <div class="card">
+
+    <div class="top"></div>
+
+    <div class="body">
+      <div class="title">Playlist</div>
+      <div class="sub">Melodies that echo quiet moments</div>
+
+      <link rel="stylesheet" href="nav-style.css">
+
+<nav class="pills">
+
+    <a href="index.html" class="pill pill-home">
+        <img src="house.png" alt="Home">
+    </a>
+
+    <a href="about.html" class="pill pill-about">About Me</a>
+
+    <a href="education.html" class="pill pill-education">Education</a>
+
+    <a href="gallery.html" class="pill pill-gallery">Gallery</a>
+
+    <a href="playlist.html" class="pill pill-playlist">Playlist</a>
+
+</nav>
+
+      <div class="carousel-container">
+        <div class="btn left" onclick="prev()">&#10094;</div>
+        <div class="btn right" onclick="next()">&#10095;</div>
+
+        <div class="carousel">
+
+<!-- ===== 15 SPOTIFY SLIDES ===== -->
+<div class="card-slide active"><iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/7K6XQTW4sbLyp0GfJ0cA2m" width="100%" height="352" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media"></iframe></div>
+
+<div class="card-slide right"><iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/4xeugB5MqWh0jwvXZPxahq" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+
+<div class="card-slide right"><iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/58LUjGxK8NF8VD7KxRvONb" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></div>
+
+<div class="card-slide right"><iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/7BIKVETLdqi8hWKPVKTtMo" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+
+<div class="card-slide right"><iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/6PvbkS7336PSRVODceZeWr" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+
+<div class="card-slide right"><iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/7pjjoNOZQW7H8pOSCFIvsX" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+
+<div class="card-slide right"><iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/62ZJJ9vqsHTKI5oyd2HLHK" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></div>
+
+<div class="card-slide right"><iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/6C7mJCBnZOxDrPVh9PHB1o" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></div>
+
+<div class="card-slide right"><iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/2jlVG4zVT1HEeuZJlfnQt5" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+
+<div class="card-slide right"><iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/7p2GUA0ShGenHoqeIhTg5i" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+
+<div class="card-slide right"><iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/6OyLuTMyY9dOswKPyIT8SO" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+
+<div class="card-slide right"><iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/4Ci0hCbvoTW9xQTslnCcKX" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+
+<div class="card-slide right"><iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/0rvXgwMEBFYwjY1BmRGbCr" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+
+<div class="card-slide right"><iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/0hBGzwzgTL5BhHRJhlogFN" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+
+<div class="card-slide right"><iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/74G0T9Zo5TAJQabpW4gIs3" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy">52"></iframe></div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+let index=0;
+const slides=document.querySelectorAll('.card-slide');
+
+function update(){
+  slides.forEach((s,i)=>{
+    s.classList.remove('active','left','right');
+    if(i===index) s.classList.add('active');
+    else if(i===(index-1+slides.length)%slides.length) s.classList.add('left');
+    else if(i===(index+1)%slides.length) s.classList.add('right');
+  });
+}
+function next(){ index=(index+1)%slides.length; update(); }
+function prev(){ index=(index-1+slides.length)%slides.length; update(); }
+update();
+</script>
+
+</body>
+</html>

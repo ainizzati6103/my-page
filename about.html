@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>About Me — Ain's Page</title>
+
+  <!-- Font (Google Fonts) -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style1.css">     <!-- LETAK SELEPAS --> 
+  <link rel="stylesheet" href="music.css">
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    :root{
+      --bg:#eef0e6;
+      --accent:#8aa174;
+      --accent-dark:#66814f;
+      --muted:#bfb8a9;
+      --shadow: 0 10px 30px rgba(20,20,20,0.12);
+      --card-w: 900px;
+    }
+
+    html,body{
+      height:100%;
+      margin:0;
+      font-family: "Open Sans", sans-serif;
+      background-image: url('green1.jpg');
+      background-size: cover;
+      background-position: center;
+    }
+
+    .wrap {
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:40px 20px;
+    }
+
+    .card{
+      width:var(--card-w);
+      background:rgba(255,255,255,0.95);
+      border-radius:26px;
+      box-shadow:var(--shadow);
+      overflow:hidden;
+      position:relative;
+      transition: transform .25s ease;
+      padding-bottom:22px;
+      opacity:0;
+      transform: translateY(10px);
+      animation: fadeInCard 3s ease forwards;
+    }
+
+    .card:hover{ transform: translateY(-6px); }
+
+    .top{
+      height:180px;
+      background:url('header1.jpg') center/cover no-repeat;
+      display:flex;
+      justify-content:center;
+      align-items:flex-end;
+      padding-bottom:36px;
+    }
+
+    .avatar{
+      width:120px;height:120px;border-radius:50%;border:7px solid #fff;overflow:hidden;
+      box-shadow:0 6px 18px rgba(0,0,0,.18);
+    }
+
+    .avatar img{width:100%;height:100%;object-fit:cover;}
+
+    .body {
+      padding:30px 40px 24px;
+      color: #2e2b24;
+    }
+
+    .title {
+      font-family: "Playfair Display", serif;
+      font-size:36px;
+      color: var(--accent-dark);
+      margin: 14px 0 6px;
+      text-align:center;
+      letter-spacing:1px;
+    }
+
+    .sub {
+      text-align:center;
+      color: var(--muted);
+      font-size:15px;
+      margin-bottom:22px;
+      font-weight:600;
+    }
+
+    /* ---------- NAVIGATION PILLS ---------- */
+    .pills {
+      display:flex;
+      gap:12px;
+      justify-content:center;
+      margin-bottom:25px;
+      flex-wrap:wrap;
+    }
+
+    .pill {
+      padding:10px 22px;
+      border-radius:14px;
+      color:c08457;
+      font-weight:600;
+      font-size:15px;
+      cursor:pointer;
+      transition: transform .18s ease, background .18s;
+    }
+
+    /* Remove underline on menu pills */
+    .pills a {
+        text-decoration: none !important;
+    }
+
+
+    .pill:hover{ transform: translateY(-3px); background: var(--accent); }
+
+    /* INTRO */
+    .intro{
+       text-align:center;
+       max-width:700px;
+       margin:0 auto 40px;
+       color:#6b695f;
+    }
+
+    .section-title{
+       text-align: center;
+       font-family: 'Playfair Display', serif;
+       font-size: 26px;
+       color: var(--accent-dark);
+       margin-bottom: 20px;
+    }
+
+    /* TABLE */
+    table{
+       width:70%;
+       margin:0 auto;
+       border-collapse:separate;
+       border-spacing:0 14px;
+    }
+
+    td{
+       background:#fff;
+       padding:14px 18px;
+       border-radius:14px;
+       box-shadow:0 8px 20px rgba(0,0,0,.05);
+    }
+
+    td:first-child{width:35%;font-weight:600;color:#7b7a72;}
+
+    /* SKILLS */
+    .skill{
+       margin-bottom:22px;
+       max-width:70%;
+       margin-left:auto;
+       margin-right:auto;
+    }
+
+    .skill span{
+       font-size:14px;
+       font-weight:600;
+    }
+
+    .progress{
+       height:12px;
+       background:#e3e6dd;
+       border-radius:20px;
+       overflow:hidden;
+       margin-top:6px;
+    }
+
+    .bar{height:100%;background:linear-gradient(90deg,#8aa174,#b8c9a6);}
+
+    /* ICON GRID */
+    .icon-grid{
+       display:grid;
+       grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+       gap:24px;
+       text-align:center;
+    }
+
+    .icon-box{
+       background:#fff;
+       padding:26px;
+       border-radius:18px;
+       box-shadow:0 10px 25px rgba(0,0,0,.05);
+       transition:.3s;
+       text-decoration: none;
+       color: inherit;
+    }
+
+    .icon-box:hover{transform:translateY(-6px) scale(1.05); color: #6b7c5a;} 
+    .icon-box i{font-size:26px;color:var(--accent);margin-bottom:10px;}
+
+/* ===== FAMILY INSIDE CARD ===== */
+.family-section {
+  margin-top: 40px;
+  text-align: center;
+}
+
+.family-title{
+  font-family: "Playfair Display", serif;
+  font-size: 26px;
+  color: var(--accent-dark);
+  margin-bottom: 18px;
+}
+
+.family-photo{
+  width: 220px;
+  height: 220px;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 0 auto 20px;
+  border: 5px solid #fff;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+.family-photo img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.family-desc{
+  font-size: 14px;
+  color: #5e5b54;
+  line-height: 1.6;
+}
+
+    .outro{
+       text-align:center;
+       font-style:italic;
+       color:#6b695f;
+       margin-top:40px;
+    }
+
+    .small {
+      font-size:13px;
+      color:#b7b3a8;
+      text-align:center;
+      margin-top:20px;
+      letter-spacing:0.5px;
+    }
+
+    @keyframes fadeInCard{ to{opacity:1; transform:none;} }
+    @keyframes fadeInUp{ to{opacity:1; transform:none;} }
+    }
+
+  </style>
+</head>
+<body>
+
+<main class="page-wrapper">
+
+<!-- MUSIC ISLAND BAR -->
+<div class="music-island">
+
+  <img src="nct-dream.jpg" alt="Album Cover" class="album-cover">
+
+  <div class="music-info">
+    <span class="song-title">Heavenly</span>
+    <span class="artist-name">NCT DREAM</span>
+  </div>
+
+  <button id="playPause" class="play-btn" aria-label="Play or pause">
+    ▶
+  </button>
+
+  <input 
+    type="range" 
+    id="volumeControl" 
+    min="0" 
+    max="1" 
+    step="0.01" 
+    value="0.07"
+  >
+
+  <audio id="bgMusic" loop>
+    <source src="heavenly.mp3" type="audio/mpeg">
+  </audio>
+
+</div>
+<!-- END MUSIC ISLAND -->
+
+<div class="wrap">
+<article class="card">
+
+  <div class="top">
+    <div class="avatar"><img src="ain.jpg"></div>
+  </div>
+
+  <div class="body">
+    <div class="title">About Me</div>
+    <div class="sub">A gentle introduction</div>
+
+<link rel="stylesheet" href="nav-style.css">
+
+<nav class="pills">
+
+    <a href="index.html" class="pill pill-home">
+        <img src="house.png" alt="Home">
+    </a>
+
+    <a href="about.html" class="pill pill-about">About Me</a>
+
+    <a href="education.html" class="pill pill-education">Education</a>
+
+    <a href="gallery.html" class="pill pill-gallery">Gallery</a>
+
+    <a href="playlist.html" class="pill pill-playlist">Playlist</a>
+
+</nav> 
+
+    <div class="intro">
+      In the quiet rhythm of ordinary days, I am learning to grow with intention, <br>
+      allowing time to guide each step and silence to teach its lessons 🌿.Guided by <br>
+      curiosity and softened by patience, I believe that even the smallest moments <br>
+      carry meaning ✨. Growth does not always arrive in grand transformations; <br>
+      sometimes, it lives instillness, reflection, and the quiet courage to continue forward 🌙.
+      <br>
+      <br>
+      <strong>Within this space, those thoughts take from through the details that follow — simple  
+      pieces that, together, offer a clearer picture of the journey so far.
+      </strong>
+    </div>
+
+    <h3 class="section-title">Biodata</h3>
+
+    <table>
+      <tr><td>Full Name</td><td>Nurulain Izzati</td></tr>
+      <tr><td>Date of Birth</td><td>6th October 2003</td></tr>
+      <tr><td>Birthplace</td><td>Muar, Johor</td></tr>
+      <tr><td>Gender</td><td>Female</td></tr>
+      <tr><td>Status</td><td>Student</td></tr>
+      <tr><td>Religion</td><td>Islam</td></tr>
+      <tr><td>Nationality</td><td>Malaysian</td></tr>
+    </table>
+
+    <div class="meta-line"></div>
+
+    <h3 class="section-title">Skills & Abilities</h3>
+
+    <div class="skill"><span>Technical Skills — 60%</span><div class="progress"><div class="bar" style="width:60%"></div></div></div>
+    <div class="skill"><span>Information Skills — 85%</span><div class="progress"><div class="bar" style="width:85%"></div></div></div>
+    <div class="skill"><span>Soft Skills — 70%</span><div class="progress"><div class="bar" style="width:70%"></div></div></div>
+
+    <div class="meta-line"></div>
+
+    <h3 class="section-title">Interests & Hobbies</h3>
+
+    <div class="icon-grid">
+      <div class="icon-box"><i class="fa-solid fa-book"></i><p>Reading Novels</p></div>
+      <div class="icon-box"><i class="fa-solid fa-film"></i><p>Watching Drama</p></div>
+      <div class="icon-box"><i class="fa-solid fa-music"></i><p>Listening Music</p></div>
+    </div>
+
+    <div class="meta-line"></div>
+
+    <h3 class="section-title">Contacts</h3>
+
+<div class="icon-grid">
+  <a href="mailto:ainizzati.rashid@gmail.com" class="icon-box">
+    <i class="fa-solid fa-envelope"></i>
+    <p>ainizzati.rashid@gmail.com</p>
+  </a>
+
+  <a href="https://www.instagram.com/inzrsyd" target="_blank" class="icon-box">
+    <i class="fa-brands fa-instagram"></i>
+    <p>@inzrsyd</p>
+  </a>
+
+  <a href="tel:+60193632860" class="icon-box">
+    <i class="fa-solid fa-phone"></i>
+    <p>+60 19-3632860</p>
+  </a>
+</div>
+
+<div class="family-section">
+  <h3 class="family-title">Family</h3>
+
+  <div class="family-photo">
+    <img src="family.jpg" alt="Family Photo">
+  </div>
+
+  <p class="family-desc">
+    My family consists of my loving parents, two elder sisters, one elder brother, and one younger brother. 
+    They have always been my support, guidance, and source of joy.
+  </p>
+</div>
+
+
+    <p class="outro">
+      This page stands as a quiete reflection of a journey still in motion 🌱. It is not a final <br>
+      destination, but a moment of pause, where progress matters more than perfection 🌸. As time <br>
+      moves on, this space remains open to change, learning, and the gentle beauty of becoming, one step at a time ✧.
+    </p>
+
+    <div class="small">"Made gently, with curiosity and care."<br>© 2025 · AIN'S PAGE</div>
+  </div>
+
+  </div>
+</article>
+</div>
+
+<script>
+const music = document.getElementById("bgMusic");
+const playPauseBtn = document.getElementById("playPause");
+const volumeControl = document.getElementById("volumeControl");
+
+// ---------- LOAD SAVED SETTINGS ----------
+const savedTime = localStorage.getItem("musicTime");
+const savedVolume = localStorage.getItem("musicVolume");
+const savedState = localStorage.getItem("musicState");
+
+// Volume
+if (savedVolume !== null) {
+  music.volume = savedVolume;
+  volumeControl.value = savedVolume;
+} else {
+  music.volume = volumeControl.value;
+}
+
+// Resume time
+if (savedTime !== null) {
+  music.currentTime = savedTime;
+}
+
+// Autoplay logic
+if (savedState === "playing") {
+  music.play().then(() => {
+    playPauseBtn.textContent = "⏸";
+  }).catch(() => {
+    // autoplay blocked, wait for user interaction
+  });
+}
+
+// ---------- SAVE STATE ----------
+music.addEventListener("timeupdate", () => {
+  localStorage.setItem("musicTime", music.currentTime);
+});
+
+music.addEventListener("play", () => {
+  localStorage.setItem("musicState", "playing");
+});
+
+music.addEventListener("pause", () => {
+  localStorage.setItem("musicState", "paused");
+});
+
+// ---------- PLAY / PAUSE BUTTON ----------
+playPauseBtn.addEventListener("click", (e) => {
+  e.stopPropagation();
+
+  if (music.paused) {
+    music.play();
+    playPauseBtn.textContent = "⏸";
+  } else {
+    music.pause();
+    playPauseBtn.textContent = "▶";
+  }
+});
+
+// ---------- VOLUME ----------
+volumeControl.addEventListener("input", () => {
+  music.volume = volumeControl.value;
+  localStorage.setItem("musicVolume", volumeControl.value);
+});
+
+// ---------- FIRST INTERACTION AUTOPLAY ----------
+document.addEventListener("click", () => {
+  if (music.paused) {
+    music.play().then(() => {
+      playPauseBtn.textContent = "⏸";
+      localStorage.setItem("musicState", "playing");
+    });
+  }
+}, { once: true });
+</script>
+
+
+</body>
+</html>
